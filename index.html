@@ -1,0 +1,748 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The HootMedia — Where Brands Take Flight</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,500;0,600;0,700;1,300;1,600&family=Sora:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --ink:       #0d0b08;
+      --surface:   #131110;
+      --surface2:  #1c1916;
+      --amber:     #f3a336;
+      --amber-lt:  #f8bf6a;
+      --cream:     #ede8e0;
+      --cream60:   rgba(237,232,224,.62);
+      --cream30:   rgba(237,232,224,.3);
+      --muted:     #6e6459;
+      --border:    rgba(243,163,54,.13);
+      --borderW:   rgba(237,232,224,.07);
+    }
+
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth}
+    body{font-family:'Sora',sans-serif;background:var(--ink);color:var(--cream);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+
+    /* grain */
+    body::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:9998;opacity:.038;
+      background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='256' height='256'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='256' height='256' filter='url(%23n)'/%3E%3C/svg%3E");
+      background-repeat:repeat}
+
+    /* ─── Animations ─── */
+    @keyframes fadeUp   {from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:none}}
+    @keyframes fadeIn   {from{opacity:0}to{opacity:1}}
+    @keyframes slideL   {from{opacity:0;transform:translateX(-22px)}to{opacity:1;transform:none}}
+    @keyframes ticker   {from{transform:translateX(0)}to{transform:translateX(-50%)}}
+    @keyframes glowAlt  {0%,100%{opacity:.07}50%{opacity:.15}}
+    @keyframes scrollBar{0%,100%{opacity:.5;transform:scaleY(1)}50%{opacity:1;transform:scaleY(.55)}}
+
+    .au {animation:fadeUp  1s cubic-bezier(.22,1,.36,1) both}
+    .af {animation:fadeIn  1.1s ease both}
+    .al {animation:slideL  .9s cubic-bezier(.22,1,.36,1) both}
+    .d1{animation-delay:.12s}.d2{animation-delay:.24s}.d3{animation-delay:.36s}
+    .d4{animation-delay:.48s}.d5{animation-delay:.62s}.d6{animation-delay:.78s}
+
+    /* scroll reveal */
+    .rv{opacity:0;transform:translateY(26px);transition:opacity .85s cubic-bezier(.22,1,.36,1),transform .85s cubic-bezier(.22,1,.36,1)}
+    .rv.in{opacity:1;transform:none}
+    .rv1{transition-delay:.08s}.rv2{transition-delay:.17s}.rv3{transition-delay:.26s}
+    .rv4{transition-delay:.35s}.rv5{transition-delay:.44s}.rv6{transition-delay:.53s}
+
+    /* ─── Nav ─── */
+    #nav{
+      position:fixed;inset-inline:0;top:0;z-index:999;
+      padding:1.6rem 3.5rem;display:flex;align-items:center;justify-content:space-between;gap:2rem;
+      transition:padding .4s ease,background .4s ease,border-color .4s ease;
+      border-bottom:1px solid transparent}
+    #nav.sticky{
+      background:rgba(13,11,8,.88);backdrop-filter:saturate(1.3) blur(18px);
+      -webkit-backdrop-filter:saturate(1.3) blur(18px);
+      padding:1rem 3.5rem;border-bottom-color:var(--border)}
+    .nl a{font-size:.74rem;font-weight:500;letter-spacing:.1em;text-transform:uppercase;
+      color:var(--cream60);text-decoration:none;transition:color .2s ease;position:relative}
+    .nl a::after{content:'';position:absolute;bottom:-3px;left:0;right:100%;height:1px;
+      background:var(--amber);transition:right .3s ease}
+    .nl a:hover{color:var(--cream)}.nl a:hover::after{right:0}
+    .nl a:focus-visible{outline:2px solid var(--amber);outline-offset:4px;border-radius:2px}
+
+    /* ─── Buttons ─── */
+    .btn{
+      display:inline-flex;align-items:center;gap:.5rem;
+      font-family:'Sora',sans-serif;font-size:.76rem;font-weight:600;letter-spacing:.1em;
+      text-transform:uppercase;text-decoration:none;padding:.9rem 2rem;border:none;cursor:pointer;
+      transition:transform .3s cubic-bezier(.34,1.56,.64,1),box-shadow .25s ease,background .2s ease,color .2s ease,border-color .2s ease}
+    .btn:focus-visible{outline:2px solid var(--amber);outline-offset:4px;border-radius:2px}
+    .btn:active{transform:translateY(1px) scale(.98) !important}
+
+    .btn-fill{background:var(--amber);color:#0d0b08;
+      box-shadow:0 2px 14px rgba(243,163,54,.28),0 6px 28px rgba(243,163,54,.13)}
+    .btn-fill:hover{background:var(--amber-lt);transform:translateY(-3px);
+      box-shadow:0 5px 22px rgba(243,163,54,.42),0 12px 40px rgba(243,163,54,.2)}
+
+    .btn-ghost{background:transparent;color:var(--cream);border:1px solid rgba(237,232,224,.18)}
+    .btn-ghost:hover{color:var(--amber);border-color:rgba(243,163,54,.5);transform:translateY(-3px)}
+
+    .btn-dark{background:transparent;color:#0d0b08;border:1.5px solid rgba(13,11,8,.35)}
+    .btn-dark:hover{background:rgba(13,11,8,.08);transform:translateY(-3px)}
+
+    /* ─── Sec label ─── */
+    .slbl{display:inline-flex;align-items:center;gap:.75rem;font-size:.68rem;font-weight:600;
+      letter-spacing:.22em;text-transform:uppercase;color:var(--amber)}
+    .slbl::before{content:'';display:block;width:26px;height:1px;background:var(--amber);flex-shrink:0}
+
+    /* ─── Hero ─── */
+    #hero{min-height:100svh;display:flex;flex-direction:column;justify-content:center;
+      padding:8rem 3.5rem 5rem;position:relative;overflow:hidden}
+    .hg1{position:absolute;bottom:-18%;left:50%;transform:translateX(-50%);width:90%;height:65%;
+      background:radial-gradient(ellipse,rgba(243,163,54,.1) 0%,rgba(243,163,54,.04) 45%,transparent 70%);
+      pointer-events:none;animation:glowAlt 7s ease-in-out infinite}
+    .hg2{position:absolute;top:8%;right:-8%;width:42%;height:55%;
+      background:radial-gradient(ellipse,rgba(243,163,54,.045) 0%,transparent 70%);pointer-events:none}
+    .hword{position:absolute;right:-1%;bottom:-4%;
+      font-family:'Cormorant Garamond',serif;font-weight:700;
+      font-size:clamp(9rem,23vw,28rem);line-height:.82;letter-spacing:-.05em;
+      color:transparent;-webkit-text-stroke:1px rgba(243,163,54,.055);
+      pointer-events:none;user-select:none}
+    .hhl{font-family:'Cormorant Garamond',serif;font-weight:700;
+      font-size:clamp(3.8rem,11vw,11.5rem);line-height:.91;letter-spacing:-.03em}
+    .hhl em{font-style:italic;font-weight:600;color:var(--amber)}
+
+    /* ─── Ticker ─── */
+    .ticker{border-block:1px solid var(--border);padding:.85rem 0;overflow:hidden}
+    .ttrack{display:flex;gap:0;width:max-content;animation:ticker 32s linear infinite}
+    .titem{display:flex;align-items:center;gap:1.75rem;padding:0 1.75rem;
+      font-size:.68rem;font-weight:500;letter-spacing:.18em;text-transform:uppercase;
+      color:var(--muted);white-space:nowrap}
+    .tdot{width:3px;height:3px;border-radius:50%;background:var(--amber);flex-shrink:0}
+
+    /* ─── Cards ─── */
+    .card{border:1px solid var(--border);background:var(--surface);
+      transition:border-color .35s ease,background .35s ease,transform .4s cubic-bezier(.22,1,.36,1),box-shadow .35s ease}
+    .card:hover{border-color:rgba(243,163,54,.32);background:rgba(243,163,54,.025);
+      transform:translateY(-6px);box-shadow:0 20px 60px rgba(0,0,0,.45),0 4px 20px rgba(243,163,54,.08)}
+
+    /* service icon */
+    .sicon{width:42px;height:42px;display:flex;align-items:center;justify-content:center;
+      border:1px solid var(--border);color:var(--amber);flex-shrink:0;
+      transition:background .3s ease,border-color .3s ease}
+    .card:hover .sicon{background:rgba(243,163,54,.08);border-color:rgba(243,163,54,.3)}
+
+    /* ─── Work cards ─── */
+    .wcard{position:relative;overflow:hidden;cursor:pointer;display:block}
+    .wimg{display:block;width:100%;height:100%;object-fit:cover;
+      transition:transform .7s cubic-bezier(.22,1,.36,1),filter .5s ease}
+    .wcard:hover .wimg{transform:scale(1.06);filter:brightness(.85)}
+    .wov{position:absolute;inset:0;
+      background:linear-gradient(to top,rgba(13,11,8,.96) 0%,rgba(13,11,8,.35) 55%,transparent 100%);
+      transition:background .4s ease}
+    .wcard:hover .wov{background:linear-gradient(to top,rgba(13,11,8,.98) 0%,rgba(13,11,8,.6) 60%,rgba(13,11,8,.1) 100%)}
+    .wcnt{position:absolute;inset:0;display:flex;flex-direction:column;
+      justify-content:flex-end;padding:2rem}
+    .wtag{display:inline-block;font-size:.62rem;font-weight:600;letter-spacing:.18em;
+      text-transform:uppercase;color:var(--amber);border:1px solid rgba(243,163,54,.3);
+      padding:.22rem .7rem;margin-bottom:.7rem;width:fit-content;
+      opacity:0;transform:translateY(6px);transition:opacity .3s ease .1s,transform .3s ease .1s}
+    .wcard:hover .wtag{opacity:1;transform:none}
+    .wtitle{font-family:'Cormorant Garamond',serif;font-size:1.7rem;font-weight:700;
+      line-height:1.05;letter-spacing:-.02em}
+    .warrow{opacity:0;transform:translateX(-6px);
+      transition:opacity .3s ease .15s,transform .3s ease .15s;
+      color:var(--amber);font-size:1.1rem;margin-top:.45rem;display:inline-block}
+    .wcard:hover .warrow{opacity:1;transform:none}
+
+    /* ─── Stats ─── */
+    .stnum{font-family:'Cormorant Garamond',serif;font-weight:700;color:var(--amber);line-height:1}
+
+    /* ─── Process ─── */
+    .pnum{font-family:'Cormorant Garamond',serif;font-size:4.5rem;font-weight:700;line-height:1;
+      color:rgba(243,163,54,.1);letter-spacing:-.04em;user-select:none;
+      transition:color .4s ease}
+    .pstep:hover .pnum{color:rgba(243,163,54,.35)}
+    .pstep{padding:1.75rem;border:1px solid var(--border);transition:border-color .3s ease,background .3s ease}
+    .pstep:hover{border-color:rgba(243,163,54,.28);background:rgba(243,163,54,.02)}
+
+    /* ─── Testimonials ─── */
+    .tcard{border-left:2px solid var(--amber);background:var(--surface);padding:2.25rem}
+    .qmark{font-family:'Cormorant Garamond',serif;font-size:5rem;line-height:.45;
+      color:rgba(243,163,54,.2);display:block;margin-bottom:1rem}
+
+    /* ─── CTA ─── */
+    #contact{background:var(--amber);position:relative;overflow:hidden}
+    #contact::before{content:'';position:absolute;inset:0;opacity:.08;pointer-events:none;
+      background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='256' height='256'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='256' height='256' filter='url(%23n)'/%3E%3C/svg%3E")}
+    .ctahl{font-family:'Cormorant Garamond',serif;font-weight:700;line-height:.91;
+      letter-spacing:-.03em;color:#0d0b08}
+
+    /* ─── Footer ─── */
+    #footer{background:#070604;border-top:1px solid var(--borderW)}
+    .flink{font-size:.78rem;color:var(--muted);text-decoration:none;transition:color .2s ease}
+    .flink:hover{color:var(--cream)}
+    .flink:focus-visible{outline:2px solid var(--amber);outline-offset:4px;border-radius:2px}
+    .soc{width:34px;height:34px;display:flex;align-items:center;justify-content:center;
+      border:1px solid rgba(237,232,224,.12);border-radius:50%;color:var(--muted);
+      text-decoration:none;transition:color .2s ease,border-color .2s ease,background .2s ease}
+    .soc:hover{color:var(--amber);border-color:rgba(243,163,54,.38);background:rgba(243,163,54,.06)}
+
+    .divider{height:1px;background:linear-gradient(to right,transparent,var(--border) 30%,var(--border) 70%,transparent)}
+
+    /* ─── Responsive ─── */
+    @media(max-width:900px){
+      #nav,#nav.sticky{padding:1.2rem 1.5rem}
+      #hero{padding:7rem 1.5rem 4rem}
+      .nav-cta,.nl{display:none!important}
+      .hword{display:none}
+    }
+    @media(max-width:1100px){.g3{grid-template-columns:repeat(2,1fr)!important}}
+    @media(max-width:700px){
+      .g3,.g2{grid-template-columns:1fr!important}
+      .g4{grid-template-columns:repeat(2,1fr)!important}
+      .about-grid{grid-template-columns:1fr!important}
+    }
+  </style>
+</head>
+
+<body>
+
+<!-- ═══ NAVIGATION ═══ -->
+<nav id="nav" role="navigation" aria-label="Main">
+  <a href="#home" style="display:flex;align-items:center;gap:.8rem;text-decoration:none;color:var(--cream);flex-shrink:0;">
+    <div style="border-radius:50%;box-shadow:0 0 0 1px rgba(243,163,54,.22);line-height:0;flex-shrink:0;">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 106.89 106.89" width="44" height="44" aria-label="The HootMedia logo">
+        <defs><style>.c1{fill:#fff}.c2{fill:#f9f9f9}.c3,.c4{fill:none;stroke:#f3a336}.c3{stroke-width:3.3px}.c4{stroke-width:3.5px}</style></defs>
+        <circle cx="53.45" cy="53.45" r="53.45"/>
+        <path class="c1" d="M16.91,36V34.06h1.43V36h1.21v1.11H18.34v1.75a.46.46,0,0,0,.13.38.63.63,0,0,0,.44.11h.65v1.13h-.9a2.55,2.55,0,0,1-.91-.15,1.26,1.26,0,0,1-.62-.51,1.81,1.81,0,0,1-.22-1V37.09"/>
+        <path class="c1" d="M20,40.46v-6.4h1.43v2.55a1.8,1.8,0,0,1,.62-.53,1.88,1.88,0,0,1,.91-.21,2,2,0,0,1,1,.24,1.46,1.46,0,0,1,.62.7,2.62,2.62,0,0,1,.2,1.11v2.54H23.34V38a1.15,1.15,0,0,0-.22-.76.83.83,0,0,0-.71-.28,1,1,0,0,0-.53.14.88.88,0,0,0-.36.38,1.16,1.16,0,0,0-.13.58v2.37Z"/>
+        <path class="c1" d="M27.61,40.57a2.83,2.83,0,0,1-1.3-.29,2.13,2.13,0,0,1-.87-.81,2.26,2.26,0,0,1-.31-1.2,2.49,2.49,0,0,1,.3-1.23,2.18,2.18,0,0,1,.87-.86,2.78,2.78,0,0,1,1.31-.31,2.68,2.68,0,0,1,1.27.29,2.19,2.19,0,0,1,.85.8A2.26,2.26,0,0,1,30,38.12c0,.06,0,.13,0,.2s0,.15,0,.23H26.14v-.78H28.6a.85.85,0,0,0-.3-.6,1,1,0,0,0-.68-.23,1.28,1.28,0,0,0-.56.13,1,1,0,0,0-.39.41,1.53,1.53,0,0,0-.13.68v.26a1.23,1.23,0,0,0,.12.55.85.85,0,0,0,.37.38,1.16,1.16,0,0,0,.56.13,1,1,0,0,0,.53-.12.82.82,0,0,0,.32-.29H29.9a2,2,0,0,1-.46.75,2.2,2.2,0,0,1-.78.55A2.69,2.69,0,0,1,27.61,40.57Z"/>
+        <path class="c2" d="M71.58,71.86V68.39h1l.09.44a1.42,1.42,0,0,1,1.15-.53,1.53,1.53,0,0,1,.49.07,1.41,1.41,0,0,1,.39.19,1.08,1.08,0,0,1,.28.32,1.52,1.52,0,0,1,.55-.42,1.63,1.63,0,0,1,.73-.16,1.58,1.58,0,0,1,.82.19,1.12,1.12,0,0,1,.49.54,2,2,0,0,1,.17.85v2H76.6V70a1,1,0,0,0-.16-.6.61.61,0,0,0-.51-.21.7.7,0,0,0-.38.1.76.76,0,0,0-.27.29,1,1,0,0,0-.09.45v1.85h-1.1V70a1,1,0,0,0-.16-.6.76.76,0,0,0-.9-.11.65.65,0,0,0-.25.29,1,1,0,0,0-.09.45v1.85Z"/>
+        <path class="c2" d="M80,71.94a2.28,2.28,0,0,1-1-.22,1.72,1.72,0,0,1-.68-.63,1.79,1.79,0,0,1-.24-.93,1.84,1.84,0,0,1,.24-1,1.6,1.6,0,0,1,.67-.67,2.08,2.08,0,0,1,1-.24,2.06,2.06,0,0,1,1,.23,1.69,1.69,0,0,1,.66.61,1.8,1.8,0,0,1,.23.9v.16c0,.06,0,.12,0,.18h-3v-.61h1.91a.66.66,0,0,0-.23-.46.77.77,0,0,0-.53-.18.88.88,0,0,0-.43.1.72.72,0,0,0-.3.32,1.14,1.14,0,0,0-.11.52v.2a.85.85,0,0,0,.1.43.65.65,0,0,0,.29.3,1,1,0,0,0,.43.1.73.73,0,0,0,.66-.32h1.13a1.56,1.56,0,0,1-.36.58,1.66,1.66,0,0,1-.61.42A1.84,1.84,0,0,1,80,71.94Z"/>
+        <path class="c2" d="M83.8,71.94a1.79,1.79,0,0,1-.89-.23,1.71,1.71,0,0,1-.63-.65,1.89,1.89,0,0,1-.23-.93,1.85,1.85,0,0,1,.24-.94,1.58,1.58,0,0,1,.63-.65,1.78,1.78,0,0,1,.92-.24,1.75,1.75,0,0,1,.68.13,1.37,1.37,0,0,1,.46.36V66.9h1.1v5h-1L85,71.4a1.15,1.15,0,0,1-.27.27,1.24,1.24,0,0,1-.38.2A1.7,1.7,0,0,1,83.8,71.94Zm.3-.9a1,1,0,0,0,.48-.12.85.85,0,0,0,.32-.33.9.9,0,0,0,.12-.48.9.9,0,0,0-.45-.79.91.91,0,0,0-.47-.11,1,1,0,0,0-.49.12.82.82,0,0,0-.32.32.87.87,0,0,0-.11.46,1,1,0,0,0,.11.48.85.85,0,0,0,.32.33A1,1,0,0,0,84.1,71Z"/>
+        <path class="c2" d="M87.12,68a.77.77,0,0,1-.48-.16.52.52,0,0,1-.18-.4.52.52,0,0,1,.18-.41.77.77,0,0,1,.48-.16.79.79,0,0,1,.5.16.52.52,0,0,1,.18.41.52.52,0,0,1-.18.4A.79.79,0,0,1,87.12,68Zm-.55,3.87V68.39h1.11v3.47Z"/>
+        <path class="c2" d="M89.42,71.94a1.88,1.88,0,0,1-.76-.14,1,1,0,0,1-.45-.38.93.93,0,0,1-.15-.52,1,1,0,0,1,.17-.55,1.06,1.06,0,0,1,.52-.38,2.5,2.5,0,0,1,.9-.14h.89a1.14,1.14,0,0,0-.06-.39.45.45,0,0,0-.2-.23.85.85,0,0,0-.39-.07.83.83,0,0,0-.43.1.41.41,0,0,0-.22.3H88.17a1.25,1.25,0,0,1,.26-.65,1.6,1.6,0,0,1,.6-.43,2.41,2.41,0,0,1,.87-.16,2.56,2.56,0,0,1,.92.16,1.32,1.32,0,0,1,.61.47,1.31,1.31,0,0,1,.22.78v2.15h-.92l-.14-.51a.88.88,0,0,1-.19.24,1.22,1.22,0,0,1-.58.31A1.64,1.64,0,0,1,89.42,71.94Zm.28-.79a.7.7,0,0,0,.3-.05,1,1,0,0,0,.24-.15.94.94,0,0,0,.16-.23,1.15,1.15,0,0,0,.09-.28h-.71a.9.9,0,0,0-.31,0,.4.4,0,0,0-.19.13.41.41,0,0,0,0,.19.32.32,0,0,0,.06.2.42.42,0,0,0,.17.11A.61.61,0,0,0,89.7,71.15Z"/>
+        <path class="c3" d="M60.63,66.33a3.65,3.65,0,0,1-7.3,0"/>
+        <path class="c4" d="M36.36,64.51c0-5.13,3.8-9.29,8.49-9.29s8.48,4.16,8.48,9.29"/>
+        <path class="c4" d="M60.63,64.51c0-5.11,3.8-9.25,8.49-9.25s8.48,4.14,8.48,9.25"/>
+        <path class="c1" d="M16.81,64.46V42.14h4.65V51a5.92,5.92,0,0,1,2-1.85,6,6,0,0,1,3-.73,6.13,6.13,0,0,1,3.32.84,5.06,5.06,0,0,1,2,2.42,9.83,9.83,0,0,1,.67,3.87v8.87H27.83V56a4.43,4.43,0,0,0-.71-2.68,2.74,2.74,0,0,0-2.33-.94,3.19,3.19,0,0,0-1.73.48,3.29,3.29,0,0,0-1.18,1.32,4.39,4.39,0,0,0-.42,2v8.28Z"/>
+        <path class="c1" d="M80.53,48.83V42.14h4.66v6.69l5.45,0v3.87l-5.45,0v6.1a1.74,1.74,0,0,0,.42,1.32,2.1,2.1,0,0,0,1.44.39h3.59v3.94h-4.4a7.76,7.76,0,0,1-3-.55,4.07,4.07,0,0,1-2-1.78,6.85,6.85,0,0,1-.71-3.38v-6"/>
+      </svg>
+    </div>
+    <span style="font-size:.78rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;">The HootMedia</span>
+  </a>
+
+  <div class="nl" style="display:flex;align-items:center;gap:2.5rem;">
+    <a href="#about">About</a>
+    <a href="#services">Services</a>
+    <a href="#work">Work</a>
+    <a href="#contact">Contact</a>
+  </div>
+
+  <a href="#contact" class="btn btn-fill nav-cta" style="font-size:.72rem;padding:.72rem 1.5rem;">Get Started</a>
+</nav>
+
+<!-- ═══ HERO ═══ -->
+<section id="home">
+  <div id="hero">
+    <div class="hg1" aria-hidden="true"></div>
+    <div class="hg2" aria-hidden="true"></div>
+    <div class="hword" aria-hidden="true">HOOT</div>
+
+    <div style="max-width:1200px;width:100%;margin:0 auto;position:relative;z-index:1;">
+
+      <div class="al" style="margin-bottom:2rem;">
+        <span class="slbl">Creative Marketing Agency</span>
+      </div>
+
+      <h1 class="hhl au d1">
+        Where Brands<br>
+        Truly <em>Take</em><br>
+        Flight.
+      </h1>
+
+      <div class="au d3" style="margin-top:2.5rem;max-width:460px;">
+        <p style="font-size:1rem;line-height:1.78;color:var(--cream60);font-weight:300;">
+          Strategy-first marketing for the digital era. We build brands that earn attention, loyalty, and lasting growth — not just clicks.
+        </p>
+      </div>
+
+      <div class="au d4" style="display:flex;gap:1rem;margin-top:2.5rem;flex-wrap:wrap;">
+        <a href="#work" class="btn btn-fill">See Our Work</a>
+        <a href="#contact" class="btn btn-ghost">Let's Talk →</a>
+      </div>
+
+      <!-- Scroll indicator -->
+      <div class="af d6" style="margin-top:5rem;display:flex;align-items:center;gap:.8rem;">
+        <div style="width:1px;height:38px;background:linear-gradient(to bottom,var(--amber),transparent);transform-origin:top;animation:scrollBar 2.2s ease-in-out infinite;"></div>
+        <span style="font-size:.62rem;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);">Scroll to explore</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ TICKER ═══ -->
+<div class="ticker" aria-hidden="true">
+  <div class="ttrack">
+    <!-- set 1 -->
+    <span class="titem">Social Media Strategy<span class="tdot"></span></span>
+    <span class="titem">Brand Identity<span class="tdot"></span></span>
+    <span class="titem">Content Creation<span class="tdot"></span></span>
+    <span class="titem">Performance Marketing<span class="tdot"></span></span>
+    <span class="titem">SEO &amp; Growth<span class="tdot"></span></span>
+    <span class="titem">Email Marketing<span class="tdot"></span></span>
+    <span class="titem">Creative Direction<span class="tdot"></span></span>
+    <span class="titem">Video Production<span class="tdot"></span></span>
+    <!-- set 2 (duplicate for seamless loop) -->
+    <span class="titem">Social Media Strategy<span class="tdot"></span></span>
+    <span class="titem">Brand Identity<span class="tdot"></span></span>
+    <span class="titem">Content Creation<span class="tdot"></span></span>
+    <span class="titem">Performance Marketing<span class="tdot"></span></span>
+    <span class="titem">SEO &amp; Growth<span class="tdot"></span></span>
+    <span class="titem">Email Marketing<span class="tdot"></span></span>
+    <span class="titem">Creative Direction<span class="tdot"></span></span>
+    <span class="titem">Video Production<span class="tdot"></span></span>
+  </div>
+</div>
+
+<!-- ═══ ABOUT ═══ -->
+<section id="about" style="padding:9rem 3.5rem;">
+  <div style="max-width:1200px;margin:0 auto;">
+    <div class="about-grid" style="display:grid;grid-template-columns:1fr 1fr;gap:7rem;align-items:center;">
+      <div>
+        <div class="slbl rv" style="margin-bottom:1.75rem;">About The Agency</div>
+        <h2 class="rv rv1" style="font-family:'Cormorant Garamond',serif;font-size:clamp(2.6rem,5vw,4.5rem);font-weight:700;line-height:1.04;letter-spacing:-.03em;">
+          We're obsessed<br>with <em style="color:var(--amber);font-style:italic;">meaningful</em><br>results.
+        </h2>
+        <div class="rv rv2" style="margin-top:2rem;">
+          <a href="#services" class="btn btn-ghost">Explore Our Services →</a>
+        </div>
+      </div>
+      <div>
+        <p class="rv rv2" style="font-size:1rem;line-height:1.82;color:var(--cream60);margin-bottom:1.5rem;">
+          The HootMedia is a full-service creative marketing agency helping ambitious brands cut through the noise. From startups finding their voice to enterprises scaling their reach — we craft work that connects, converts, and compounds over time.
+        </p>
+        <p class="rv rv3" style="font-size:1rem;line-height:1.82;color:var(--cream60);margin-bottom:2.5rem;">
+          Our approach is rooted in sharp strategy and fueled by bold creative. Beautiful work that doesn't perform isn't enough. Performance without craft is forgettable. We refuse to choose between the two.
+        </p>
+        <!-- Mini stats -->
+        <div class="rv rv4" style="display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;padding-top:2rem;border-top:1px solid var(--border);">
+          <div>
+            <div style="font-family:'Cormorant Garamond',serif;font-size:3rem;font-weight:700;color:var(--amber);line-height:1;">200+</div>
+            <div style="font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-top:.35rem;">Brands Scaled</div>
+          </div>
+          <div>
+            <div style="font-family:'Cormorant Garamond',serif;font-size:3rem;font-weight:700;color:var(--amber);line-height:1;">5×</div>
+            <div style="font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-top:.35rem;">Average ROI</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ SERVICES ═══ -->
+<section id="services" style="padding:9rem 3.5rem;background:var(--surface);">
+  <div style="max-width:1200px;margin:0 auto;">
+    <div style="margin-bottom:4.5rem;display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:2rem;">
+      <div>
+        <div class="slbl rv" style="margin-bottom:1.5rem;">What We Do</div>
+        <h2 class="rv rv1" style="font-family:'Cormorant Garamond',serif;font-size:clamp(2.6rem,5vw,4rem);font-weight:700;letter-spacing:-.03em;line-height:1.06;">
+          Every service,<br>one <em style="color:var(--amber);font-style:italic;">clear</em> purpose.
+        </h2>
+      </div>
+    </div>
+
+    <div class="g3" style="display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;">
+
+      <!-- Service 1 -->
+      <div class="card rv rv1" style="padding:2rem;">
+        <div class="sicon" style="margin-bottom:1.5rem;">
+          <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+            <circle cx="9" cy="5" r="2"/><circle cx="19" cy="9" r="2"/><circle cx="5" cy="19" r="2"/><circle cx="17" cy="17" r="2"/>
+            <path d="M9 7l8 0M7 17l-2-10M17 15l2-4"/>
+          </svg>
+        </div>
+        <h3 style="font-family:'Cormorant Garamond',serif;font-size:1.4rem;font-weight:600;letter-spacing:-.02em;margin-bottom:.75rem;">Social Media Strategy</h3>
+        <p style="font-size:.85rem;line-height:1.72;color:var(--cream60);">Build audiences that grow on autopilot. Data-driven content calendars, platform strategy, and community growth frameworks.</p>
+      </div>
+
+      <!-- Service 2 -->
+      <div class="card rv rv2" style="padding:2rem;">
+        <div class="sicon" style="margin-bottom:1.5rem;">
+          <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+            <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+          </svg>
+        </div>
+        <h3 style="font-family:'Cormorant Garamond',serif;font-size:1.4rem;font-weight:600;letter-spacing:-.02em;margin-bottom:.75rem;">Brand Identity</h3>
+        <p style="font-size:.85rem;line-height:1.72;color:var(--cream60);">Visual languages that outlive trends. Logo, typography, color, motion — a coherent brand system that means something.</p>
+      </div>
+
+      <!-- Service 3 -->
+      <div class="card rv rv3" style="padding:2rem;">
+        <div class="sicon" style="margin-bottom:1.5rem;">
+          <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+            <path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 013 3L7 19l-4 1 1-4L16.5 3.5z"/>
+          </svg>
+        </div>
+        <h3 style="font-family:'Cormorant Garamond',serif;font-size:1.4rem;font-weight:600;letter-spacing:-.02em;margin-bottom:.75rem;">Content Creation</h3>
+        <p style="font-size:.85rem;line-height:1.72;color:var(--cream60);">Stories your audience actually shares. Photography, copywriting, video, and graphics crafted for real impact.</p>
+      </div>
+
+      <!-- Service 4 -->
+      <div class="card rv rv4" style="padding:2rem;">
+        <div class="sicon" style="margin-bottom:1.5rem;">
+          <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+            <polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/>
+          </svg>
+        </div>
+        <h3 style="font-family:'Cormorant Garamond',serif;font-size:1.4rem;font-weight:600;letter-spacing:-.02em;margin-bottom:.75rem;">Performance Marketing</h3>
+        <p style="font-size:.85rem;line-height:1.72;color:var(--cream60);">Data-backed ads that convert, not just impress. Meta, Google, TikTok — paid media that makes every rupee work.</p>
+      </div>
+
+      <!-- Service 5 -->
+      <div class="card rv rv5" style="padding:2rem;">
+        <div class="sicon" style="margin-bottom:1.5rem;">
+          <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+            <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+            <line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/>
+          </svg>
+        </div>
+        <h3 style="font-family:'Cormorant Garamond',serif;font-size:1.4rem;font-weight:600;letter-spacing:-.02em;margin-bottom:.75rem;">SEO &amp; Growth</h3>
+        <p style="font-size:.85rem;line-height:1.72;color:var(--cream60);">Organic visibility that compounds over time. Technical SEO, content strategy, and authority building that pays dividends.</p>
+      </div>
+
+      <!-- Service 6 -->
+      <div class="card rv rv6" style="padding:2rem;">
+        <div class="sicon" style="margin-bottom:1.5rem;">
+          <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+            <polyline points="22,6 12,13 2,6"/>
+          </svg>
+        </div>
+        <h3 style="font-family:'Cormorant Garamond',serif;font-size:1.4rem;font-weight:600;letter-spacing:-.02em;margin-bottom:.75rem;">Email Marketing</h3>
+        <p style="font-size:.85rem;line-height:1.72;color:var(--cream60);">Nurture sequences that feel personal at scale. Automation, segmentation, and copy that converts subscribers into buyers.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══ WORK ═══ -->
+<section id="work" style="padding:9rem 3.5rem;">
+  <div style="max-width:1200px;margin:0 auto;">
+    <div style="margin-bottom:4.5rem;display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:2rem;">
+      <div>
+        <div class="slbl rv" style="margin-bottom:1.5rem;">Featured Work</div>
+        <h2 class="rv rv1" style="font-family:'Cormorant Garamond',serif;font-size:clamp(2.6rem,5vw,4rem);font-weight:700;letter-spacing:-.03em;line-height:1.06;">
+          Results that<br><em style="color:var(--amber);font-style:italic;">speak</em> for themselves.
+        </h2>
+      </div>
+      <a href="#contact" class="btn btn-ghost rv">View All Projects →</a>
+    </div>
+
+    <!-- Work grid -->
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:auto;gap:1.5rem;">
+
+      <!-- Large card: spans 2 cols -->
+      <a class="wcard rv" href="#contact" style="grid-column:span 2;height:520px;text-decoration:none;color:var(--cream);">
+        <img class="wimg" src="https://placehold.co/1200x700/1a0e03/f3a336?text=." alt="Luminary Co. brand campaign" loading="lazy">
+        <div class="wov"></div>
+        <div class="wcnt">
+          <span class="wtag">Brand Identity + Social</span>
+          <h3 class="wtitle">Luminary Co. — Brand Relaunch</h3>
+          <p style="font-size:.82rem;color:var(--cream60);margin-top:.5rem;line-height:1.6;">Full brand overhaul + social launch reaching 2.4M in first month.</p>
+          <span class="warrow">↗</span>
+        </div>
+      </a>
+
+      <!-- Small card -->
+      <a class="wcard rv rv2" href="#contact" style="height:520px;text-decoration:none;color:var(--cream);">
+        <img class="wimg" src="https://placehold.co/600x700/04101a/5b9fe0?text=." alt="Orbit Labs campaign" loading="lazy">
+        <div class="wov"></div>
+        <div class="wcnt">
+          <span class="wtag">Performance Marketing</span>
+          <h3 class="wtitle">Orbit Labs — 5× ROAS</h3>
+          <p style="font-size:.82rem;color:var(--cream60);margin-top:.5rem;line-height:1.6;">60-day paid media sprint delivering 5× return on ad spend.</p>
+          <span class="warrow">↗</span>
+        </div>
+      </a>
+
+      <!-- Small card -->
+      <a class="wcard rv rv3" href="#contact" style="height:380px;text-decoration:none;color:var(--cream);">
+        <img class="wimg" src="https://placehold.co/600x500/130218/c97ff5?text=." alt="Forma Studio" loading="lazy">
+        <div class="wov"></div>
+        <div class="wcnt">
+          <span class="wtag">Content + SEO</span>
+          <h3 class="wtitle">Forma Studio — Organic Growth</h3>
+          <span class="warrow">↗</span>
+        </div>
+      </a>
+
+      <!-- Wide card -->
+      <a class="wcard rv rv4" href="#contact" style="grid-column:span 2;height:380px;text-decoration:none;color:var(--cream);">
+        <img class="wimg" src="https://placehold.co/1000x500/091a0f/5bc98e?text=." alt="Verdant Foods email campaign" loading="lazy">
+        <div class="wov"></div>
+        <div class="wcnt">
+          <span class="wtag">Email Marketing</span>
+          <h3 class="wtitle">Verdant Foods — 68% Open Rate</h3>
+          <p style="font-size:.82rem;color:var(--cream60);margin-top:.5rem;line-height:1.6;">Welcome series that turned 12k subscribers into repeat buyers.</p>
+          <span class="warrow">↗</span>
+        </div>
+      </a>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══ STATS ═══ -->
+<section style="padding:6rem 3.5rem;background:var(--surface);border-block:1px solid var(--border);">
+  <div style="max-width:1200px;margin:0 auto;">
+    <div class="g4" style="display:grid;grid-template-columns:repeat(4,1fr);gap:2rem;">
+
+      <div class="rv" style="text-align:center;padding:2rem 1rem;">
+        <div class="stnum" style="font-size:clamp(3rem,6vw,5.5rem);">200+</div>
+        <div style="font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-top:.75rem;">Brands Scaled</div>
+      </div>
+      <div class="rv rv2" style="text-align:center;padding:2rem 1rem;border-left:1px solid var(--border);">
+        <div class="stnum" style="font-size:clamp(3rem,6vw,5.5rem);">15M+</div>
+        <div style="font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-top:.75rem;">Total Reach</div>
+      </div>
+      <div class="rv rv3" style="text-align:center;padding:2rem 1rem;border-left:1px solid var(--border);">
+        <div class="stnum" style="font-size:clamp(3rem,6vw,5.5rem);">98%</div>
+        <div style="font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-top:.75rem;">Client Retention</div>
+      </div>
+      <div class="rv rv4" style="text-align:center;padding:2rem 1rem;border-left:1px solid var(--border);">
+        <div class="stnum" style="font-size:clamp(3rem,6vw,5.5rem);">5×</div>
+        <div style="font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-top:.75rem;">Average ROI</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══ PROCESS ═══ -->
+<section style="padding:9rem 3.5rem;">
+  <div style="max-width:1200px;margin:0 auto;">
+    <div style="margin-bottom:4.5rem;">
+      <div class="slbl rv" style="margin-bottom:1.5rem;">How We Work</div>
+      <h2 class="rv rv1" style="font-family:'Cormorant Garamond',serif;font-size:clamp(2.6rem,5vw,4rem);font-weight:700;letter-spacing:-.03em;line-height:1.06;max-width:600px;">
+        A process built<br>for <em style="color:var(--amber);font-style:italic;">real</em> results.
+      </h2>
+    </div>
+
+    <div class="g2" style="display:grid;grid-template-columns:repeat(2,1fr);gap:1.5rem;">
+
+      <div class="pstep rv">
+        <div class="pnum">01</div>
+        <h3 style="font-family:'Cormorant Garamond',serif;font-size:1.5rem;font-weight:600;margin-bottom:.75rem;letter-spacing:-.02em;">Discover</h3>
+        <p style="font-size:.85rem;line-height:1.72;color:var(--cream60);">We start by understanding your brand, audience, competitive landscape, and goals — deeply. No assumptions, no templates.</p>
+      </div>
+
+      <div class="pstep rv rv2">
+        <div class="pnum">02</div>
+        <h3 style="font-family:'Cormorant Garamond',serif;font-size:1.5rem;font-weight:600;margin-bottom:.75rem;letter-spacing:-.02em;">Strategise</h3>
+        <p style="font-size:.85rem;line-height:1.72;color:var(--cream60);">We craft a custom roadmap — channel mix, messaging, creative direction, and KPIs — all aligned to your specific growth targets.</p>
+      </div>
+
+      <div class="pstep rv rv3">
+        <div class="pnum">03</div>
+        <h3 style="font-family:'Cormorant Garamond',serif;font-size:1.5rem;font-weight:600;margin-bottom:.75rem;letter-spacing:-.02em;">Create</h3>
+        <p style="font-size:.85rem;line-height:1.72;color:var(--cream60);">Our in-house team produces bold, on-brand content, campaigns, and assets. Craft-obsessed from brief to final file.</p>
+      </div>
+
+      <div class="pstep rv rv4">
+        <div class="pnum">04</div>
+        <h3 style="font-family:'Cormorant Garamond',serif;font-size:1.5rem;font-weight:600;margin-bottom:.75rem;letter-spacing:-.02em;">Launch &amp; Grow</h3>
+        <p style="font-size:.85rem;line-height:1.72;color:var(--cream60);">We deploy, measure, and ruthlessly optimise. Transparent reporting, rapid iteration, and a relentless focus on compounding results.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══ TESTIMONIALS ═══ -->
+<section style="padding:9rem 3.5rem;background:var(--surface);">
+  <div style="max-width:1200px;margin:0 auto;">
+    <div style="margin-bottom:4.5rem;">
+      <div class="slbl rv" style="margin-bottom:1.5rem;">Client Stories</div>
+      <h2 class="rv rv1" style="font-family:'Cormorant Garamond',serif;font-size:clamp(2.6rem,5vw,4rem);font-weight:700;letter-spacing:-.03em;line-height:1.06;">
+        Don't take our<br><em style="color:var(--amber);font-style:italic;">word</em> for it.
+      </h2>
+    </div>
+
+    <div class="g3" style="display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;">
+
+      <div class="tcard rv">
+        <span class="qmark">"</span>
+        <p style="font-size:.92rem;line-height:1.8;color:var(--cream60);margin-bottom:1.75rem;">The HootMedia didn't just run our campaigns — they transformed how we think about our brand. The results speak for themselves, but the process was equally impressive.</p>
+        <div>
+          <div style="font-size:.88rem;font-weight:600;color:var(--cream);">Sarah Chen</div>
+          <div style="font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-top:.25rem;">Founder, Luminary Co.</div>
+        </div>
+      </div>
+
+      <div class="tcard rv rv2">
+        <span class="qmark">"</span>
+        <p style="font-size:.92rem;line-height:1.8;color:var(--cream60);margin-bottom:1.75rem;">ROI within 60 days. Their paid media strategy is unlike anything we'd tried before — precise, data-driven, and genuinely creative. We doubled our ad budget within a quarter.</p>
+        <div>
+          <div style="font-size:.88rem;font-weight:600;color:var(--cream);">Marcus Webb</div>
+          <div style="font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-top:.25rem;">CMO, Orbit Labs</div>
+        </div>
+      </div>
+
+      <div class="tcard rv rv3">
+        <span class="qmark">"</span>
+        <p style="font-size:.92rem;line-height:1.8;color:var(--cream60);margin-bottom:1.75rem;">Finally, an agency that truly gets it. Creative work AND results — not one at the expense of the other. Our engagement has tripled and the brand feels completely refreshed.</p>
+        <div>
+          <div style="font-size:.88rem;font-weight:600;color:var(--cream);">Priya Nair</div>
+          <div style="font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-top:.25rem;">CEO, Forma Studio</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══ CTA ═══ -->
+<section id="contact" style="padding:10rem 3.5rem;text-align:center;position:relative;">
+  <div style="max-width:900px;margin:0 auto;position:relative;z-index:1;">
+
+    <div style="display:inline-flex;align-items:center;gap:.75rem;font-size:.68rem;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:rgba(13,11,8,.5);margin-bottom:2rem;">
+      <span style="display:block;width:26px;height:1px;background:rgba(13,11,8,.4);"></span>
+      Ready?
+    </div>
+
+    <h2 class="ctahl" style="font-size:clamp(3rem,9vw,8.5rem);">
+      Let's make<br>some <em style="font-style:italic;">noise.</em>
+    </h2>
+
+    <p style="font-size:1rem;line-height:1.72;color:rgba(13,11,8,.62);max-width:480px;margin:2rem auto 0;font-weight:300;">
+      Ready to build a brand that people actually talk about? Let's start with a conversation.
+    </p>
+
+    <div style="display:flex;gap:1rem;justify-content:center;margin-top:3rem;flex-wrap:wrap;">
+      <a href="mailto:hello@thehootmedia.com" class="btn btn-fill" style="background:#0d0b08;color:var(--amber);box-shadow:0 4px 20px rgba(13,11,8,.2);">
+        Start a Project
+      </a>
+      <a href="tel:+919999999999" class="btn btn-dark">Book a Call</a>
+    </div>
+
+    <!-- Decorative large text -->
+    <div aria-hidden="true" style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none;overflow:hidden;border-radius:inherit;">
+      <span style="font-family:'Cormorant Garamond',serif;font-size:clamp(10rem,30vw,36rem);font-weight:700;color:rgba(13,11,8,.05);line-height:1;letter-spacing:-.06em;user-select:none;margin-top:2rem;">
+        HM
+      </span>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ FOOTER ═══ -->
+<footer id="footer" style="padding:5rem 3.5rem 3rem;">
+  <div style="max-width:1200px;margin:0 auto;">
+
+    <!-- Top row -->
+    <div style="display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:4rem;margin-bottom:4rem;">
+
+      <!-- Brand -->
+      <div>
+        <div style="display:flex;align-items:center;gap:.75rem;margin-bottom:1.5rem;">
+          <div style="border-radius:50%;box-shadow:0 0 0 1px rgba(243,163,54,.2);line-height:0;">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 106.89 106.89" width="38" height="38" aria-hidden="true">
+              <defs><style>.fc1{fill:#fff}.fc2{fill:#f9f9f9}.fc3,.fc4{fill:none;stroke:#f3a336}.fc3{stroke-width:3.3px}.fc4{stroke-width:3.5px}</style></defs>
+              <circle cx="53.45" cy="53.45" r="53.45"/>
+              <path class="fc3" d="M60.63,66.33a3.65,3.65,0,0,1-7.3,0"/>
+              <path class="fc4" d="M36.36,64.51c0-5.13,3.8-9.29,8.49-9.29s8.48,4.16,8.48,9.29"/>
+              <path class="fc4" d="M60.63,64.51c0-5.11,3.8-9.25,8.49-9.25s8.48,4.14,8.48,9.25"/>
+              <path class="fc1" d="M16.81,64.46V42.14h4.65V51a5.92,5.92,0,0,1,2-1.85,6,6,0,0,1,3-.73,6.13,6.13,0,0,1,3.32.84,5.06,5.06,0,0,1,2,2.42,9.83,9.83,0,0,1,.67,3.87v8.87H27.83V56a4.43,4.43,0,0,0-.71-2.68,2.74,2.74,0,0,0-2.33-.94,3.19,3.19,0,0,0-1.73.48,3.29,3.29,0,0,0-1.18,1.32,4.39,4.39,0,0,0-.42,2v8.28Z"/>
+              <path class="fc1" d="M80.53,48.83V42.14h4.66v6.69l5.45,0v3.87l-5.45,0v6.1a1.74,1.74,0,0,0,.42,1.32,2.1,2.1,0,0,0,1.44.39h3.59v3.94h-4.4a7.76,7.76,0,0,1-3-.55,4.07,4.07,0,0,1-2-1.78,6.85,6.85,0,0,1-.71-3.38v-6"/>
+            </svg>
+          </div>
+          <span style="font-size:.78rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--cream);">The HootMedia</span>
+        </div>
+        <p style="font-size:.82rem;line-height:1.75;color:var(--muted);max-width:280px;">
+          Where brands take flight. Strategy-first marketing for ambitious businesses ready to grow.
+        </p>
+        <!-- Socials -->
+        <div style="display:flex;gap:.75rem;margin-top:1.75rem;">
+          <a href="#" class="soc" aria-label="Instagram">
+            <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.5" fill="currentColor" stroke="none"/></svg>
+          </a>
+          <a href="#" class="soc" aria-label="LinkedIn">
+            <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+          </a>
+          <a href="#" class="soc" aria-label="Twitter/X">
+            <svg width="14" height="14" fill="currentColor" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.744l7.73-8.835L1.254 2.25H8.08l4.253 5.622zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <!-- Nav group 1 -->
+      <div>
+        <h4 style="font-size:.7rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--cream);margin-bottom:1.5rem;">Company</h4>
+        <nav style="display:flex;flex-direction:column;gap:.85rem;">
+          <a href="#about" class="flink">About Us</a>
+          <a href="#work" class="flink">Case Studies</a>
+          <a href="#" class="flink">Careers</a>
+          <a href="#" class="flink">Press</a>
+        </nav>
+      </div>
+
+      <!-- Nav group 2 -->
+      <div>
+        <h4 style="font-size:.7rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--cream);margin-bottom:1.5rem;">Services</h4>
+        <nav style="display:flex;flex-direction:column;gap:.85rem;">
+          <a href="#services" class="flink">Social Strategy</a>
+          <a href="#services" class="flink">Brand Identity</a>
+          <a href="#services" class="flink">Performance Media</a>
+          <a href="#services" class="flink">SEO &amp; Growth</a>
+        </nav>
+      </div>
+
+      <!-- Nav group 3 -->
+      <div>
+        <h4 style="font-size:.7rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--cream);margin-bottom:1.5rem;">Connect</h4>
+        <nav style="display:flex;flex-direction:column;gap:.85rem;">
+          <a href="#contact" class="flink">Start a Project</a>
+          <a href="mailto:hello@thehootmedia.com" class="flink">hello@thehootmedia.com</a>
+          <a href="tel:+919999999999" class="flink">+91 99999 99999</a>
+        </nav>
+      </div>
+
+    </div>
+
+    <!-- Divider -->
+    <div class="divider"></div>
+
+    <!-- Bottom row -->
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;margin-top:2rem;">
+      <p style="font-size:.72rem;color:var(--muted);">© 2025 The HootMedia. All rights reserved.</p>
+      <div style="display:flex;gap:2rem;">
+        <a href="#" class="flink">Privacy Policy</a>
+        <a href="#" class="flink">Terms of Service</a>
+      </div>
+    </div>
+
+  </div>
+</footer>
+
+<script>
+  // Nav sticky on scroll
+  const nav = document.getElementById('nav');
+  const onScroll = () => {
+    nav.classList.toggle('sticky', window.scrollY > 50);
+  };
+  window.addEventListener('scroll', onScroll, { passive: true });
+
+  // Intersection Observer for scroll reveals
+  const reveals = document.querySelectorAll('.rv');
+  const observer = new IntersectionObserver(
+    (entries) => entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('in'); }),
+    { threshold: 0.1, rootMargin: '0px 0px -40px 0px' }
+  );
+  reveals.forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
